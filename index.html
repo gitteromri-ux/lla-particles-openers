@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Particles ad versions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060b1a;--card:#0c1430;--line:rgba(255,255,255,.14);--ink:#f4f6fb;--mute:#a9b4cf;--blue:#a9c1f0;--gold:#d8bc85}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 20px 80px}
+header h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;margin:8px 0 10px;letter-spacing:-.01em}
+header h1 em{font-style:italic;color:var(--blue)}
+header p{margin:0;color:var(--mute);font-size:17px;line-height:1.5;max-width:60ch}
+.tabs{display:flex;gap:28px;margin:30px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;color:var(--mute);font:500 18px Inter,system-ui,sans-serif;padding:14px 2px 14px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--blue)}
+body.fr .tabs button[aria-selected="true"]{border-bottom-color:var(--gold)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 18px}
+.fmt{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.fmt button{background:none;border:0;color:var(--mute);font:500 16px Inter,system-ui,sans-serif;padding:11px 18px;cursor:pointer}
+.fmt button[aria-pressed="true"]{background:#16224a;color:var(--ink)}
+.note{color:var(--mute);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.vid{position:relative;background:#000;aspect-ratio:9/16}
+body.f45 #particles .vid{aspect-ratio:4/5}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sound{position:absolute;right:10px;bottom:10px;background:rgba(6,11,26,.78);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;cursor:pointer}
+.meta{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.meta h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:27px;line-height:1.1;margin:0}
+.meta h2 span{color:var(--mute);font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:500;display:block;margin-bottom:6px;letter-spacing:.02em}
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;text-align:center;text-decoration:none;background:#f4f6fb;color:#060b1a;font:600 16px Inter,system-ui,sans-serif;padding:13px 10px;border-radius:8px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4)}
+.btn:active{transform:translateY(1px)}
+section[hidden]{display:none}
+#french .grid{grid-template-columns:minmax(0,420px);justify-content:center}
+#french .meta h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px}
+#french .btn{background:var(--gold);color:#0a0a22}
+#french .dl{grid-template-columns:1fr}
+footer{margin-top:44px;color:var(--mute);font-size:15px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Particles, <em>new openings.</em></h1>
+<p id="lead">Seven versions of the live Particles ad. Only the opening footage changes. Text, timing, music and everything after the opening are the original.</p>
+</header>
+<div class="tabs" role="tablist">
+<button role="tab" id="t-particles" aria-selected="true" data-tab="particles">Particles</button>
+<button role="tab" id="t-french" aria-selected="false" data-tab="french">French</button>
+</div>
+
+<section id="particles">
+<div class="bar">
+<div class="fmt" role="group" aria-label="Format">
+<button aria-pressed="true" data-f="916">9x16 Reels</button>
+<button aria-pressed="false" data-f="45">4x5 Feed</button>
+</div>
+<div class="note">Previews play muted. Downloads are the full quality files for Meta.</div>
+</div>
+<div class="grid" id="pgrid"></div>
+</section>
+
+<section id="french" hidden>
+<div class="bar"><div class="note">French Atelier course reel, 9x16. Download is the full quality file for Meta.</div></div>
+<div class="grid" id="fgrid"></div>
+</section>
+
+<footer>Nothing here has been uploaded to Meta. Files are named in the same format as the live ad.</footer>
+</div>
+<script>
+const V=[["V1","Spread"],["V2","Hologram"],["V3","Eyes Open"],["V4","Brain"],["V5","Celestial"],["V6","Chromosome"],["V7","DNA Particles"]];
+const slug=s=>s.replace(/ /g,"-");
+const file=(f,v,n)=>`LLA-Blueprint-v21-${f==="916"?"9x16":"4x5"}-Particels-${v}-${slug(n)}.mp4`;
+let fmt="916";
+const pg=document.getElementById("pgrid");
+function card(o){
+  const c=document.createElement("article");c.className="card";
+  c.innerHTML=`<div class="vid"><video muted loop playsinline preload="metadata" poster="${o.poster}" src="${o.preview}"></video><button class="sound" type="button">Sound on</button></div>
+  <div class="meta"><h2><span>${o.kicker}</span>${o.title}</h2><div class="dl">${o.dl.map((d,i)=>`<a class="btn${i?" alt":""}" href="${d[1]}" download="${d[2]}">${d[0]}</a>`).join("")}</div></div>`;
+  const v=c.querySelector("video"),b=c.querySelector(".sound");
+  b.addEventListener("click",()=>{const on=v.muted;document.querySelectorAll("video").forEach(x=>{x.muted=true});document.querySelectorAll(".sound").forEach(x=>x.textContent="Sound on");if(on){v.muted=false;v.currentTime=0;v.play();b.textContent="Sound off"}});
+  io.observe(v);return c;
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else{v.pause()}}),{threshold:.25});
+function renderP(){
+  pg.innerHTML="";
+  V.forEach(([v,n],i)=>{const base=file(fmt,v,n);
+    pg.appendChild(card({poster:`poster/${base.replace(".mp4",".jpg")}`,preview:`preview/${base}`,kicker:`Version ${i+1}`,title:n,
+      dl:[["Download 9x16",`video/${file("916",v,n)}`,file("916",v,n)],["Download 4x5",`video/${file("45",v,n)}`,file("45",v,n)]]}));});
+}
+document.querySelectorAll(".fmt button").forEach(b=>b.addEventListener("click",()=>{fmt=b.dataset.f;document.querySelectorAll(".fmt button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.classList.toggle("f45",fmt==="45");renderP();}));
+const FR=window.FRENCH||[];
+function tab(t){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  document.getElementById("particles").hidden=t!=="particles";document.getElementById("french").hidden=t!=="french";
+  document.body.classList.toggle("fr",t==="french");
+  document.querySelectorAll("video").forEach(v=>{v.muted=true;if(v.closest("section").hidden)v.pause();else v.play().catch(()=>{})});
+  document.querySelectorAll(".sound").forEach(x=>x.textContent="Sound on");
+  if(location.hash.slice(1)!==t)history.replaceState(null,"","#"+t);
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>tab(b.dataset.tab)));
+renderP();
+fetch("french.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
+  const fg=document.getElementById("fgrid");
+  if(!list.length){fg.innerHTML='<p class="note">The French reel is being finished and will appear here.</p>';}
+  list.forEach(o=>fg.appendChild(card({poster:o.poster,preview:o.preview,kicker:o.kicker,title:o.title,dl:[["Download 9x16",o.file,o.name]]})));
+  tab(location.hash==="#french"?"french":"particles");
+});
+</script>
+</body>
+</html>
