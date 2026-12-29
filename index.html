@@ -29,7 +29,7 @@ body.fr .tabs button[aria-selected="true"]{border-bottom-color:var(--gold)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .vid{position:relative;background:#000;aspect-ratio:9/16}
-body.f45 #particles .vid{aspect-ratio:4/5}
+body.f45 #sec-particles .vid{aspect-ratio:4/5}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .sound{position:absolute;right:10px;bottom:10px;background:rgba(6,11,26,.78);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;font:500 15px Inter,system-ui,sans-serif;padding:9px 12px;cursor:pointer}
 .meta{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
@@ -40,10 +40,10 @@ body.f45 #particles .vid{aspect-ratio:4/5}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.4)}
 .btn:active{transform:translateY(1px)}
 section[hidden]{display:none}
-#french .grid{grid-template-columns:minmax(0,420px);justify-content:center}
-#french .meta h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px}
-#french .btn{background:var(--gold);color:#0a0a22}
-#french .dl{grid-template-columns:1fr}
+#sec-french .grid{grid-template-columns:minmax(0,420px);justify-content:center}
+#sec-french .meta h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px}
+#sec-french .btn{background:var(--gold);color:#0a0a22}
+#sec-french .dl{grid-template-columns:1fr}
 footer{margin-top:44px;color:var(--mute);font-size:15px;line-height:1.5}
 </style>
 </head>
@@ -58,7 +58,7 @@ footer{margin-top:44px;color:var(--mute);font-size:15px;line-height:1.5}
 <button role="tab" id="t-french" aria-selected="false" data-tab="french">French</button>
 </div>
 
-<section id="particles">
+<section id="sec-particles">
 <div class="bar">
 <div class="fmt" role="group" aria-label="Format">
 <button aria-pressed="true" data-f="916">9x16 Reels</button>
@@ -69,7 +69,7 @@ footer{margin-top:44px;color:var(--mute);font-size:15px;line-height:1.5}
 <div class="grid" id="pgrid"></div>
 </section>
 
-<section id="french" hidden>
+<section id="sec-french" hidden>
 <div class="bar"><div class="note">French Atelier course reel, 9x16. Download is the full quality file for Meta.</div></div>
 <div class="grid" id="fgrid"></div>
 </section>
@@ -101,7 +101,7 @@ document.querySelectorAll(".fmt button").forEach(b=>b.addEventListener("click",(
 const FR=window.FRENCH||[];
 function tab(t){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  document.getElementById("particles").hidden=t!=="particles";document.getElementById("french").hidden=t!=="french";
+  document.getElementById("sec-particles").hidden=t!=="particles";document.getElementById("sec-french").hidden=t!=="french";
   document.body.classList.toggle("fr",t==="french");
   document.querySelectorAll("video").forEach(v=>{v.muted=true;if(v.closest("section").hidden)v.pause();else v.play().catch(()=>{})});
   document.querySelectorAll(".sound").forEach(x=>x.textContent="Sound on");
