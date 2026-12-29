@@ -112,7 +112,7 @@ renderP();
 fetch("french.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
   const fg=document.getElementById("fgrid");
   if(!list.length){fg.innerHTML='<p class="note">The French reel is being finished and will appear here.</p>';}
-  list.forEach(o=>fg.appendChild(card({poster:o.poster,preview:o.preview,kicker:o.kicker,title:o.title,dl:[["Download 9x16",o.file,o.name]]})));
+  list.forEach(o=>{const f45=/4x5/.test(o.file);const c=card({poster:o.poster,preview:o.preview,kicker:o.kicker,title:o.title,dl:[[f45?"Download 4x5":"Download 9x16",o.file,o.name]]});if(f45){const v=c.querySelector(".vid");if(v)v.style.aspectRatio="4/5";}fg.appendChild(c);});
   tab(location.hash==="#french"?"french":"particles");
 });
 </script>
