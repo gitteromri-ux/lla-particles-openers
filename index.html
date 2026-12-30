@@ -94,8 +94,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isInt
 function renderP(){
   pg.innerHTML="";
   V.forEach(([v,n],i)=>{const base=file(fmt,v,n);
-    pg.appendChild(card({poster:`poster/${base.replace(".mp4",".jpg")}`,preview:`preview/${base}`,kicker:`Version ${i+1}`,title:n,
-      dl:[["Download 9x16",`video/${file("916",v,n)}`,file("916",v,n)],["Download 4x5",`video/${file("45",v,n)}`,file("45",v,n)]]}));});
+    pg.appendChild(card({poster:`poster/${base.replace(".mp4",".jpg")}`,preview:`preview/${base}?m=mellow1`,kicker:`Version ${i+1}`,title:n,
+      dl:[["Download 9x16",`video/${file("916",v,n)}?m=mellow1`,file("916",v,n)],["Download 4x5",`video/${file("45",v,n)}?m=mellow1`,file("45",v,n)]]}));});
 }
 document.querySelectorAll(".fmt button").forEach(b=>b.addEventListener("click",()=>{fmt=b.dataset.f;document.querySelectorAll(".fmt button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.body.classList.toggle("f45",fmt==="45");renderP();}));
 const FR=window.FRENCH||[];
